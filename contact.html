@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - MarketFresh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-leaf text-green-600 text-2xl mr-2"></i>
+                <h1 class="text-2xl font-bold text-green-600">MarketFresh</h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-green-600 transition">Accueil</a>
+                <a href="A propos.html" class="text-gray-700 hover:text-green-600 transition">À propos</a>
+                <a href="produits.html" class="text-gray-700 hover:text-green-600 transition">Nos Produits</a>
+                <a href="contact.html" class="text-green-600 font-semibold">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="account.html" class="text-gray-700 hover:text-green-600">
+                    <i class="fas fa-user text-xl"></i>
+                </a>
+                <a href="cart.html" class="text-gray-700 hover:text-green-600 relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-green-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-green-600 transition py-2">Accueil</a>
+                <a href="A propos.html" class="block text-gray-700 hover:text-green-600 transition py-2">À propos</a>
+                <a href="produits.html" class="block text-gray-700 hover:text-green-600 transition py-2">Nos Produits</a>
+                <a href="contact.html" class="block text-green-600 font-semibold py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Contactez-nous</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Contact Information -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Informations de contact</h2>
+                    <p class="text-gray-600 mb-8">
+                        Nous sommes là pour vous aider ! N'hésitez pas à nous contacter pour toute question concernant nos produits, 
+                        vos commandes ou notre service client.
+                    </p>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-map-marker-alt text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Adresse</h3>
+                            <p class="text-gray-600">123 Rue du Marché<br>75001 Paris, France</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-phone text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Téléphone</h3>
+                            <p class="text-gray-600">+33 1 23 45 67 89</p>
+                            <p class="text-sm text-gray-500">Lun-Ven: 8h-18h, Sam: 9h-17h</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-envelope text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Email</h3>
+                            <p class="text-gray-600">contact@marketfresh.fr</p>
+                            <p class="text-sm text-gray-500">Réponse sous 24h</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-clock text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Horaires d'ouverture</h3>
+                            <p class="text-gray-600">
+                                Lundi - Vendredi: 8h00 - 18h00<br>
+                                Samedi: 9h00 - 17h00<br>
+                                Dimanche: Fermé
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-4">Suivez-nous</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-green-600 hover:bg-green-700 text-white p-3 rounded-full transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-green-600 hover:bg-green-700 text-white p-3 rounded-full transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-green-600 hover:bg-green-700 text-white p-3 rounded-full transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-green-600 hover:bg-green-700 text-white p-3 rounded-full transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Envoyez-nous un message</h2>
+                
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="firstname" class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                            <input type="text" id="firstname" name="firstname" required
+                                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="lastname" class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                            <input type="text" id="lastname" name="lastname" required
+                                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                        <input type="tel" id="phone" name="phone"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Sujet *</label>
+                        <select id="subject" name="subject" required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="">Choisissez un sujet</option>
+                            <option value="commande">Question sur une commande</option>
+                            <option value="produit">Question sur un produit</option>
+                            <option value="livraison">Question sur la livraison</option>
+                            <option value="reclamation">Réclamation</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                        <textarea id="message" name="message" rows="6" required
+                                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                  placeholder="Décrivez votre demande..."></textarea>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="newsletter" name="newsletter" class="mr-3">
+                        <label for="newsletter" class="text-sm text-gray-600">
+                            Je souhaite recevoir la newsletter MarketFresh
+                        </label>
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">Questions fréquentes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-semibold text-gray-800 mb-3">Comment passer une commande ?</h3>
+                    <p class="text-gray-600">
+                        Parcourez notre catalogue de produits, ajoutez les articles souhaités à votre panier, 
+                        puis suivez les étapes de commande en ligne.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-semibold text-gray-800 mb-3">Quels sont les délais de livraison ?</h3>
+                    <p class="text-gray-600">
+                        Nous livrons sous 24-48h en région parisienne et 2-3 jours ouvrés pour le reste de la France.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-semibold text-gray-800 mb-3">Comment retourner un produit ?</h3>
+                    <p class="text-gray-600">
+                        Contactez notre service client dans les 48h suivant la réception pour organiser le retour.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-semibold text-gray-800 mb-3">Proposez-vous des produits bio ?</h3>
+                    <p class="text-gray-600">
+                        Oui, nous proposons une large gamme de produits biologiques et locaux. 
+                        Ils sont clairement identifiés sur notre site.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">Notre localisation</h2>
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-map text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600">Carte interactive</p>
+                        <p class="text-sm text-gray-500">123 Rue du Marché, 75001 Paris</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-leaf mr-2"></i> MarketFresh
+                    </h3>
+                    <p class="text-gray-400">
+                        Votre épicerie en ligne de fruits et légumes frais, locaux et biologiques.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="produits.html" class="text-gray-400 hover:text-white transition">Nos Produits</a></li>
+                        <li><a href="promotion.html" class="text-gray-400 hover:text-white transition">Promotions</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mentions légales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">CGV</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Moyens de paiement</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-visa text-xl"></i>
+                        </div>
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-mastercard text-xl"></i>
+                        </div>
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-paypal text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 MarketFresh. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.firstname || !data.lastname || !data.email || !data.subject || !data.message) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('Veuillez entrer une adresse email valide.');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            this.reset();
+        });
+
+        // Phone number formatting
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                value = value.match(/(\d{0,2})(\d{0,2})(\d{0,2})(\d{0,2})(\d{0,2})/);
+                e.target.value = !value[2] ? value[1] : !value[3] ? value[1] + ' ' + value[2] : !value[4] ? value[1] + ' ' + value[2] + ' ' + value[3] : !value[5] ? value[1] + ' ' + value[2] + ' ' + value[3] + ' ' + value[4] : value[1] + ' ' + value[2] + ' ' + value[3] + ' ' + value[4] + ' ' + value[5];
+            }
+        });
+
+        // Character counter for message
+        document.getElementById('message').addEventListener('input', function(e) {
+            const maxLength = 1000;
+            const currentLength = e.target.value.length;
+            const remaining = maxLength - currentLength;
+            
+            // Create or update counter
+            let counter = document.getElementById('char-counter');
+            if (!counter) {
+                counter = document.createElement('div');
+                counter.id = 'char-counter';
+                counter.className = 'text-sm text-gray-500 mt-1';
+                e.target.parentNode.appendChild(counter);
+            }
+            
+            counter.textContent = `${currentLength}/${maxLength} caractères`;
+            
+            if (currentLength > maxLength) {
+                counter.className = 'text-sm text-red-500 mt-1';
+            } else {
+                counter.className = 'text-sm text-gray-500 mt-1';
+            }
+        });
+
+        // Auto-resize textarea
+        document.getElementById('message').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fas fa-bars text-xl';
+            } else {
+                icon.className = 'fas fa-times text-xl';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.className = 'fas fa-bars text-xl';
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!mobileMenuButton.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.className = 'fas fa-bars text-xl';
+            }
+        });
+    </script>
+</body>
+</html>

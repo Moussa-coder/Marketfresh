@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Panier - MarketFresh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+        :root {
+            --primary-green: #16a34a;
+            --light-green: #dcfce7;
+            --dark-green: #15803d;
+            --accent-yellow: #facc15;
+            --light-yellow: #fef9c3;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 0 0 2px var(--light-green);
+            background: white;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 0;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:hover input, .search-box:focus-within input {
+            width: 200px;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-green);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .cart-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover {
+            border-color: var(--primary-green);
+            background: var(--light-green);
+        }
+
+        .quantity-display {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            padding: 0.5rem;
+        }
+
+        .remove-btn {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #fee2e2;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .checkout-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .continue-shopping-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .continue-shopping-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .coupon-section {
+            background: var(--light-green);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .coupon-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .coupon-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .coupon-input input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .apply-coupon-btn {
+            padding: 0.75rem 1rem;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .apply-coupon-btn:hover {
+            background: var(--dark-green);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                z-index: 99;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .search-box input {
+                display: none;
+            }
+
+            .summary-card {
+                position: static;
+                margin-top: 2rem;
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            background: var(--dark-green);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h2 class="text-2xl font-bold">MarketFresh</h2>
+            <p class="text-lg opacity-90">Chargement...</p>
+        </div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="logo">
+                <h1><i class="fas fa-leaf"></i> MarketFresh</h1>
+            </div>
+            <button class="menu-button" id="menu-button" aria-label="Ouvrir le menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="A propos.html">À propos</a></li>
+                <li><a href="produits.html">Nos Produits</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Rechercher..." aria-label="Rechercher">
+                    <button title="Rechercher"><i class="fas fa-search"></i></button>
+                </div>
+                <a href="account.html" title="Mon compte"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon" title="Panier" id="cart-button">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold mb-8 text-gray-800 fade-in">Mon Panier</h1>
+
+            <!-- Empty Cart State -->
+            <div id="empty-cart" class="empty-cart hidden">
+                <div class="empty-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-4 text-gray-600">Votre panier est vide</h2>
+                <p class="text-gray-500 mb-8">Découvrez nos délicieux produits frais et biologiques</p>
+                <a href="produits.html" class="continue-shopping-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Continuer mes achats
+                </a>
+            </div>
+
+            <!-- Cart Content -->
+            <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Cart items will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="summary-card">
+                        <h2 class="text-xl font-bold mb-6">Résumé de la commande</h2>
+                        
+                        <!-- Coupon Section -->
+                        <div class="coupon-section">
+                            <h3 class="font-semibold mb-3">Code promo</h3>
+                            <div class="coupon-input">
+                                <input type="text" placeholder="Entrez votre code" id="coupon-input">
+                                <button class="apply-coupon-btn" onclick="applyCoupon()">Appliquer</button>
+                            </div>
+                        </div>
+
+                        <!-- Summary Details -->
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Sous-total</span>
+                                <span id="subtotal">0.00€</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Livraison</span>
+                                <span id="shipping">0.00€</span>
+                            </div>
+                            <div class="summary-row" id="discount-row" style="display: none;">
+                                <span>Réduction</span>
+                                <span id="discount">-0.00€</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="total">0.00€</span>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button class="checkout-btn" id="checkout-btn" onclick="proceedToCheckout()">
+                            <i class="fas fa-lock mr-2"></i>
+                            Procéder au paiement
+                        </button>
+
+                        <!-- Payment Methods -->
+                        <div class="mt-6">
+                            <h3 class="font-semibold mb-3">Moyens de paiement acceptés</h3>
+                            <div class="flex gap-2">
+                                <div class="bg-gray-100 p-2 rounded">
+                                    <i class="fab fa-cc-visa text-xl text-blue-600"></i>
+                                </div>
+                                <div class="bg-gray-100 p-2 rounded">
+                                    <i class="fab fa-cc-mastercard text-xl text-red-600"></i>
+                                </div>
+                                <div class="bg-gray-100 p-2 rounded">
+                                    <i class="fab fa-cc-paypal text-xl text-blue-500"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Notice -->
+                        <div class="mt-6 p-4 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt text-green-600 mr-2"></i>
+                                <span class="text-sm text-green-800">Paiement sécurisé SSL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-leaf mr-2"></i> MarketFresh
+                    </h3>
+                    <p class="text-gray-400">
+                        Votre épicerie en ligne de fruits et légumes frais, locaux et biologiques.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="index.html" class="text-gray-400 hover:text-white transition">Accueil</a>
+                        </li>
+                        <li>
+                            <a href="produits.html" class="text-gray-400 hover:text-white transition">Nos Produits</a>
+                        </li>
+                        <li>
+                            <a href="promotion.html" class="text-gray-400 hover:text-white transition">Promotions</a>
+                        </li>
+                        <li>
+                            <a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition">Mentions légales</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition">CGV</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition">FAQ</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Moyens de paiement</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-visa text-xl"></i>
+                        </div>
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-mastercard text-xl"></i>
+                        </div>
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-paypal text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 MarketFresh. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Sample cart data (in real app, this would come from localStorage or API)
+        let cart = [
+            {
+                id: 1,
+                name: "Pommes Golden",
+                price: 3.99,
+                image: "https://picsum.photos/100/100?random=1",
+                quantity: 2
+            },
+            {
+                id: 2,
+                name: "Bananes Cavendish",
+                price: 2.49,
+                image: "https://picsum.photos/100/100?random=2",
+                quantity: 1
+            },
+            {
+                id: 3,
+                name: "Carottes Bio",
+                price: 2.99,
+                image: "https://picsum.photos/100/100?random=3",
+                quantity: 3
+            }
+        ];
+
+        let discount = 0;
+        let discountCode = '';
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showLoader();
+            setTimeout(hideLoader, 1000);
+            setupEventListeners();
+            setupIntersectionObserver();
+            renderCart();
+            updateCartCount();
+        });
+
+        // Loader functions
+        function showLoader() {
+            document.getElementById('loader').classList.remove('hidden');
+        }
+
+        function hideLoader() {
+            document.getElementById('loader').classList.add('hidden');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Mobile menu
+            document.getElementById('menu-button').addEventListener('click', function() {
+                document.getElementById('nav-links').classList.toggle('active');
+                this.setAttribute('aria-expanded', 
+                    this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false');
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Scroll to top button
+            window.addEventListener('scroll', function() {
+                const scrollToTopButton = document.querySelector('.scroll-to-top');
+                if (window.scrollY > 300) {
+                    scrollToTopButton.classList.add('visible');
+                } else {
+                    scrollToTopButton.classList.remove('visible');
+                }
+            });
+
+            document.querySelector('.scroll-to-top').addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Intersection Observer for fade-in animations
+        function setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.fade-in, .slide-in-left').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Render cart items
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartContent = document.getElementById('cart-content');
+
+            if (cart.length === 0) {
+                emptyCart.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                return;
+            }
+
+            emptyCart.classList.add('hidden');
+            cartContent.classList.remove('hidden');
+
+            cartItemsContainer.innerHTML = '';
+
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item fade-in';
+                cartItem.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-lg object-cover">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg">${item.name}</h3>
+                            <p class="text-green-600 font-semibold">${item.price.toFixed(2)}€</p>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-lg">${(item.price * item.quantity).toFixed(2)}€</p>
+                            <button class="remove-btn" onclick="removeItem(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+
+            updateSummary();
+        }
+
+        // Update quantity
+        function updateQuantity(itemId, change) {
+            const item = cart.find(item => item.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeItem(itemId);
+                } else {
+                    renderCart();
+                }
+            }
+        }
+
+        // Remove item
+        function removeItem(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            renderCart();
+            updateCartCount();
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        // Update summary
+        function updateSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 50 ? 0 : 5.99;
+            const total = subtotal + shipping - discount;
+
+            document.getElementById('subtotal').textContent = `${subtotal.toFixed(2)}€`;
+            document.getElementById('shipping').textContent = `${shipping.toFixed(2)}€`;
+            document.getElementById('total').textContent = `${total.toFixed(2)}€`;
+
+            // Update discount row
+            const discountRow = document.getElementById('discount-row');
+            if (discount > 0) {
+                discountRow.style.display = 'flex';
+                document.getElementById('discount').textContent = `-${discount.toFixed(2)}€`;
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            // Update checkout button
+            const checkoutBtn = document.getElementById('checkout-btn');
+            checkoutBtn.disabled = cart.length === 0;
+        }
+
+        // Apply coupon
+        function applyCoupon() {
+            const couponInput = document.getElementById('coupon-input');
+            const code = couponInput.value.trim().toUpperCase();
+
+            if (!code) {
+                alert('Veuillez entrer un code promo');
+                return;
+            }
+
+            // Sample coupon codes
+            const coupons = {
+                'WELCOME10': 0.10,
+                'FRESH20': 0.20,
+                'BIO15': 0.15
+            };
+
+            if (coupons[code]) {
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                discount = subtotal * coupons[code];
+                discountCode = code;
+                updateSummary();
+                alert(`Code promo "${code}" appliqué ! Réduction de ${discount.toFixed(2)}€`);
+                couponInput.value = '';
+            } else {
+                alert('Code promo invalide');
+            }
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide');
+                return;
+            }
+
+            // In a real app, this would redirect to a checkout page
+            alert('Redirection vers la page de paiement...');
+            // window.location.href = 'checkout.html';
+        }
+    </script>
+</body>
+</html>

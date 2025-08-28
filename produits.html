@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits - MarketFresh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-leaf text-green-600 text-2xl mr-2"></i>
+                <h1 class="text-2xl font-bold text-green-600">MarketFresh</h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-green-600 transition">Accueil</a>
+                <a href="A propos.html" class="text-gray-700 hover:text-green-600 transition">À propos</a>
+                <a href="produits.html" class="text-green-600 font-semibold">Nos Produits</a>
+                <a href="contact.html" class="text-gray-700 hover:text-green-600 transition">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="account.html" class="text-gray-700 hover:text-green-600">
+                    <i class="fas fa-user text-xl"></i>
+                </a>
+                <a href="cart.html" class="text-gray-700 hover:text-green-600 relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-green-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-green-600 transition py-2">Accueil</a>
+                <a href="A propos.html" class="block text-gray-700 hover:text-green-600 transition py-2">À propos</a>
+                <a href="produits.html" class="block text-green-600 font-semibold py-2">Nos Produits</a>
+                <a href="contact.html" class="block text-gray-700 hover:text-green-600 transition py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8">Nos Produits</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Filters Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold mb-6">Filtres</h2>
+                    
+                    <!-- Search -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Recherche</label>
+                        <input type="text" placeholder="Rechercher un produit..." 
+                               class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Catégories</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2">
+                                <span>Fruits</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2">
+                                <span>Légumes</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2">
+                                <span>Bio</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2">
+                                <span>Local</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Prix maximum</label>
+                        <input type="range" min="0" max="20" value="20" class="w-full">
+                        <div class="text-center text-green-600 font-semibold mt-2">Jusqu'à 20€</div>
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Disponibilité</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" id="bio-filter">
+                                <span>Produits Bio</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2" id="local-filter">
+                                <span>Produits Locaux</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex gap-2">
+                        <button class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded-lg transition">
+                            Effacer
+                        </button>
+                        <button class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition">
+                            Appliquer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="lg:col-span-3">
+                <!-- Products Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                    <div class="text-gray-600">40 produits trouvés</div>
+                    <div class="flex items-center gap-4">
+                        <select class="p-2 border border-gray-300 rounded-lg">
+                            <option value="relevance">Pertinence</option>
+                            <option value="price-asc">Prix croissant</option>
+                            <option value="price-desc">Prix décroissant</option>
+                            <option value="name-asc">Nom A-Z</option>
+                        </select>
+                        <div class="flex border border-gray-300 rounded-lg">
+                            <button class="p-2 bg-green-100 text-green-600 border-r">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="p-2">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Les produits seront générés dynamiquement par JavaScript -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-8">
+                    <div id="pagination" class="flex space-x-2">
+                        <!-- La pagination sera générée dynamiquement par JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-leaf mr-2"></i> MarketFresh
+                    </h3>
+                    <p class="text-gray-400">
+                        Votre épicerie en ligne de fruits et légumes frais, locaux et biologiques.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="produits.html" class="text-gray-400 hover:text-white transition">Nos Produits</a></li>
+                        <li><a href="promotion.html" class="text-gray-400 hover:text-white transition">Promotions</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mentions légales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">CGV</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Moyens de paiement</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-visa text-xl"></i>
+                        </div>
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-mastercard text-xl"></i>
+                        </div>
+                        <div class="bg-white text-gray-800 p-2 rounded">
+                            <i class="fab fa-cc-paypal text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 MarketFresh. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Base de données des produits
+        const products = [
+            // PRODUITS LOCAUX (10)
+            {
+                id: 1,
+                name: "Pommes de Terre Locales",
+                description: "Pommes de terre cultivées localement, parfaites pour tous types de cuisines.",
+                price: 2.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 2,
+                name: "Oignons Locaux",
+                description: "Oignons frais de notre région, idéaux pour la cuisine quotidienne.",
+                price: 1.79,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 3,
+                name: "Carottes Locales",
+                description: "Carottes fraîches cultivées localement, croquantes et savoureuses.",
+                price: 2.49,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1447175008436-170170e8a4d7?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 4,
+                name: "Poireaux Locaux",
+                description: "Poireaux frais de notre terroir, parfaits pour les soupes et gratins.",
+                price: 3.29,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 5,
+                name: "Champignons Locaux",
+                description: "Champignons de Paris frais cultivés localement.",
+                price: 4.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 6,
+                name: "Salade Locale",
+                description: "Laitue fraîche cultivée localement, croquante et savoureuse.",
+                price: 1.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 7,
+                name: "Épinards Locaux",
+                description: "Épinards frais de notre région, riches en vitamines.",
+                price: 2.79,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 8,
+                name: "Courgettes Locales",
+                description: "Courgettes fraîches cultivées localement, parfaites pour les ratatouilles.",
+                price: 2.19,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 9,
+                name: "Aubergines Locales",
+                description: "Aubergines fraîches de notre terroir, idéales pour les moussakas.",
+                price: 3.49,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 10,
+                name: "Poivrons Locaux",
+                description: "Poivrons colorés cultivés localement, parfaits pour les salades.",
+                price: 3.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: true,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+
+            // FRUITS (10)
+            {
+                id: 11,
+                name: "Pommes Golden",
+                description: "Pommes Golden croquantes et sucrées, parfaites pour les goûters.",
+                price: 3.99,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 12,
+                name: "Bananes Cavendish",
+                description: "Bananes mûres à point, idéales pour un encas énergétique.",
+                price: 2.49,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1528825871115-3581a5387919?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 13,
+                name: "Oranges Valencia",
+                description: "Oranges juteuses et vitaminées, parfaites pour les jus frais.",
+                price: 4.29,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 14,
+                name: "Raisins Rouges",
+                description: "Raisins rouges sucrés et juteux, parfaits pour les desserts.",
+                price: 5.99,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 15,
+                name: "Ananas Frais",
+                description: "Ananas frais et sucré, parfait pour les salades de fruits.",
+                price: 6.99,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 16,
+                name: "Mangues",
+                description: "Mangues mûres et parfumées, délicieuses nature ou en smoothie.",
+                price: 7.49,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 17,
+                name: "Kiwi",
+                description: "Kiwis frais et acidulés, riches en vitamine C.",
+                price: 4.99,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 18,
+                name: "Pêches",
+                description: "Pêches juteuses et parfumées, parfaites pour les desserts.",
+                price: 5.49,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 19,
+                name: "Nectarines",
+                description: "Nectarines sucrées et fermes, idéales pour les salades.",
+                price: 4.79,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 20,
+                name: "Poires Williams",
+                description: "Poires Williams juteuses et sucrées, parfaites pour les compotes.",
+                price: 3.89,
+                category: "Fruits",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop",
+                inStock: true
+            },
+
+            // LÉGUMES (10)
+            {
+                id: 21,
+                name: "Tomates Cerises",
+                description: "Tomates cerises juteuses et sucrées, parfaites pour les salades.",
+                price: 4.49,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 22,
+                name: "Concombres",
+                description: "Concombres frais et croquants, idéaux pour les salades.",
+                price: 1.49,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 23,
+                name: "Brocoli",
+                description: "Brocoli frais et nutritif, parfait pour les soupes.",
+                price: 3.29,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 24,
+                name: "Chou-fleur",
+                description: "Chou-fleur frais et blanc, parfait pour les gratins.",
+                price: 2.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 25,
+                name: "Haricots Verts",
+                description: "Haricots verts frais et croquants, parfaits pour les salades.",
+                price: 3.79,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 26,
+                name: "Petits Pois",
+                description: "Petits pois frais et sucrés, parfaits pour les purées.",
+                price: 2.89,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 27,
+                name: "Asperges",
+                description: "Asperges fraîches et tendres, parfaites pour les risottos.",
+                price: 8.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 28,
+                name: "Artichauts",
+                description: "Artichauts frais et tendres, parfaits pour les vinaigrettes.",
+                price: 6.49,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 29,
+                name: "Céleri",
+                description: "Céleri frais et croquant, parfait pour les soupes.",
+                price: 2.19,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 30,
+                name: "Radis",
+                description: "Radis frais et piquants, parfaits pour les salades.",
+                price: 1.99,
+                category: "Légumes",
+                isBio: false,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+
+            // PRODUITS BIO (10)
+            {
+                id: 31,
+                name: "Carottes Bio",
+                description: "Carottes biologiques, croquantes et pleines de saveur.",
+                price: 2.99,
+                category: "Légumes",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1447175008436-170170e8a4d7?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 32,
+                name: "Tomates Bio",
+                description: "Tomates biologiques juteuses et savoureuses.",
+                price: 5.49,
+                category: "Légumes",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 33,
+                name: "Fraises Bio",
+                description: "Fraises biologiques sucrées et parfumées.",
+                price: 5.99,
+                category: "Fruits",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 34,
+                name: "Pommes Bio",
+                description: "Pommes biologiques croquantes et naturelles.",
+                price: 4.99,
+                category: "Fruits",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 35,
+                name: "Avocados Bio",
+                description: "Avocados biologiques crémeux et nutritifs.",
+                price: 3.99,
+                category: "Fruits",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 36,
+                name: "Concombres Bio",
+                description: "Concombres biologiques frais et croquants.",
+                price: 2.49,
+                category: "Légumes",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 37,
+                name: "Brocoli Bio",
+                description: "Brocoli biologique frais et nutritif.",
+                price: 4.29,
+                category: "Légumes",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 38,
+                name: "Bananes Bio",
+                description: "Bananes biologiques mûres et sucrées.",
+                price: 3.49,
+                category: "Fruits",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1528825871115-3581a5387919?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 39,
+                name: "Oranges Bio",
+                description: "Oranges biologiques juteuses et vitaminées.",
+                price: 5.99,
+                category: "Fruits",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop",
+                inStock: true
+            },
+            {
+                id: 40,
+                name: "Épinards Bio",
+                description: "Épinards biologiques frais et riches en fer.",
+                price: 3.79,
+                category: "Légumes",
+                isBio: true,
+                isLocal: false,
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&h=300&fit=crop",
+                inStock: true
+            }
+        ];
+
+        // État global
+        let currentFilters = {
+            search: '',
+            categories: [],
+            maxPrice: 20,
+            showBio: false,
+            showLocal: false
+        };
+        let currentSort = 'relevance';
+        let currentPage = 1;
+        let productsPerPage = 6;
+        let filteredProducts = [...products];
+        let currentView = 'grid'; // 'grid' ou 'list'
+
+        // Éléments DOM
+        const searchInput = document.querySelector('input[placeholder="Rechercher un produit..."]');
+        const categoryCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+        const priceRange = document.querySelector('input[type="range"]');
+        const priceDisplay = document.querySelector('.text-green-600.font-semibold');
+        const filterButtons = document.querySelectorAll('.flex.gap-2 button');
+        const clearButton = filterButtons[0];
+        const applyButton = filterButtons[1];
+        const sortSelect = document.querySelector('select');
+        const productsGrid = document.getElementById('products-grid');
+        const productsCount = document.querySelector('.text-gray-600');
+        const viewButtons = document.querySelectorAll('.flex.border.border-gray-300.rounded-lg button');
+        const gridViewButton = viewButtons[0];
+        const listViewButton = viewButtons[1];
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            renderProducts();
+            updateProductsCount();
+            updateViewButtons();
+        });
+
+        // Configuration des événements
+        function setupEventListeners() {
+            // Recherche
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    currentFilters.search = this.value.toLowerCase();
+                    applyFilters();
+                });
+            }
+
+            // Catégories (les 4 premières checkboxes)
+            const categoryCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            for (let i = 0; i < Math.min(4, categoryCheckboxes.length); i++) {
+                categoryCheckboxes[i].addEventListener('change', function() {
+                    const category = this.nextElementSibling.textContent;
+                    if (this.checked) {
+                        if (!currentFilters.categories.includes(category)) {
+                            currentFilters.categories.push(category);
+                        }
+                    } else {
+                        currentFilters.categories = currentFilters.categories.filter(cat => cat !== category);
+                    }
+                    applyFilters();
+                });
+            }
+
+            // Filtres Bio et Local
+            const bioFilter = document.getElementById('bio-filter');
+            const localFilter = document.getElementById('local-filter');
+            
+            if (bioFilter) {
+                bioFilter.addEventListener('change', function() {
+                    currentFilters.showBio = this.checked;
+                    applyFilters();
+                });
+            }
+            
+            if (localFilter) {
+                localFilter.addEventListener('change', function() {
+                    currentFilters.showLocal = this.checked;
+                    applyFilters();
+                });
+            }
+
+            // Prix
+            if (priceRange) {
+                priceRange.addEventListener('input', function() {
+                    currentFilters.maxPrice = parseInt(this.value);
+                    if (priceDisplay) {
+                        priceDisplay.textContent = `Jusqu'à ${this.value}€`;
+                    }
+                    applyFilters();
+                });
+            }
+
+            // Boutons
+            if (applyButton) {
+                applyButton.addEventListener('click', applyFilters);
+            }
+            if (clearButton) {
+                clearButton.addEventListener('click', clearFilters);
+            }
+
+            // Tri
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function() {
+                    currentSort = this.value;
+                    applyFilters();
+                });
+            }
+
+            // Boutons de vue (grille/liste)
+            if (gridViewButton) {
+                gridViewButton.addEventListener('click', function() {
+                    currentView = 'grid';
+                    updateViewButtons();
+                    renderProducts();
+                });
+            }
+            
+            if (listViewButton) {
+                listViewButton.addEventListener('click', function() {
+                    currentView = 'list';
+                    updateViewButtons();
+                    renderProducts();
+                });
+            }
+        }
+
+        // Application des filtres
+        function applyFilters() {
+            filteredProducts = products.filter(product => {
+                // Recherche
+                if (currentFilters.search && !product.name.toLowerCase().includes(currentFilters.search) && 
+                    !product.description.toLowerCase().includes(currentFilters.search)) {
+                    return false;
+                }
+
+                // Catégories
+                if (currentFilters.categories.length > 0 && !currentFilters.categories.includes(product.category)) {
+                    return false;
+                }
+
+                // Prix
+                if (product.price > currentFilters.maxPrice) {
+                    return false;
+                }
+
+                // Bio
+                if (currentFilters.showBio && !product.isBio) {
+                    return false;
+                }
+
+                // Local
+                if (currentFilters.showLocal && !product.isLocal) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Tri
+            sortProducts();
+
+            // Pagination
+            currentPage = 1;
+            renderProducts();
+            updateProductsCount();
+        }
+
+        // Tri des produits
+        function sortProducts() {
+            switch (currentSort) {
+                case 'price-asc':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                default: // Pertinence
+                    // Garder l'ordre original
+                    break;
+            }
+        }
+
+        // Effacer les filtres
+        function clearFilters() {
+            currentFilters = {
+                search: '',
+                categories: [],
+                maxPrice: 20,
+                showBio: false,
+                showLocal: false
+            };
+
+            // Réinitialiser l'interface
+            if (searchInput) searchInput.value = '';
+            
+            // Réinitialiser toutes les checkboxes
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            allCheckboxes.forEach(checkbox => checkbox.checked = false);
+            
+            if (priceRange) {
+                priceRange.value = 20;
+                if (priceDisplay) priceDisplay.textContent = 'Jusqu\'à 20€';
+            }
+            if (sortSelect) sortSelect.value = 'relevance';
+
+            applyFilters();
+        }
+
+        // Rendu des produits
+        function renderProducts() {
+            if (!productsGrid) return;
+
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+
+            // Mise à jour de la classe CSS selon la vue
+            if (currentView === 'list') {
+                productsGrid.className = 'space-y-4';
+            } else {
+                productsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6';
+            }
+
+            productsGrid.innerHTML = '';
+
+            if (productsToShow.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">Aucun produit trouvé</h3>
+                        <p class="text-gray-500">Essayez de modifier vos critères de recherche</p>
+                    </div>
+                `;
+                return;
+            }
+
+            productsToShow.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+
+            renderPagination();
+        }
+
+        // Création d'une carte produit
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            
+            if (currentView === 'list') {
+                // Vue liste
+                card.className = 'bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition flex';
+                card.innerHTML = `
+                    <div class="relative w-48 h-32 flex-shrink-0">
+                        <img src="${product.image}" alt="${product.name}" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://picsum.photos/400/300?random=${product.id}&blur=2'">
+                        ${product.isBio ? '<span class="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">Bio</span>' : ''}
+                        <button class="absolute top-2 right-2 text-gray-700 hover:text-red-500 transition" onclick="toggleWishlist(${product.id})">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+                            <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-green-600 font-bold text-lg">${product.price.toFixed(2)}€</span>
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition" onclick="addToCart(${product.id})">
+                                Ajouter
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Vue grille
+                card.className = 'bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition';
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src='https://picsum.photos/400/300?random=${product.id}&blur=2'">
+                        ${product.isBio ? '<span class="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">Bio</span>' : ''}
+                        <button class="absolute top-2 right-2 text-gray-700 hover:text-red-500 transition" onclick="toggleWishlist(${product.id})">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-green-600 font-bold text-lg">${product.price.toFixed(2)}€</span>
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition" onclick="addToCart(${product.id})">
+                                Ajouter
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return card;
+        }
+
+        // Pagination
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            const paginationContainer = document.getElementById('pagination');
+            
+            if (!paginationContainer || totalPages <= 1) return;
+
+            paginationContainer.innerHTML = '';
+
+            // Bouton précédent
+            const prevButton = document.createElement('button');
+            prevButton.className = `px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`;
+            prevButton.textContent = 'Précédent';
+            prevButton.onclick = () => changePage(currentPage - 1);
+            paginationContainer.appendChild(prevButton);
+
+            // Pages
+            for (let i = 1; i <= totalPages; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = `px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 ${i === currentPage ? 'bg-green-600 text-white' : ''}`;
+                pageButton.textContent = i;
+                pageButton.onclick = () => changePage(i);
+                paginationContainer.appendChild(pageButton);
+            }
+
+            // Bouton suivant
+            const nextButton = document.createElement('button');
+            nextButton.className = `px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`;
+            nextButton.textContent = 'Suivant';
+            nextButton.onclick = () => changePage(currentPage + 1);
+            paginationContainer.appendChild(nextButton);
+        }
+
+        // Changement de page
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderProducts();
+            }
+        }
+
+        // Mise à jour du compteur de produits
+        function updateProductsCount() {
+            if (productsCount) {
+                productsCount.textContent = `${filteredProducts.length} produit${filteredProducts.length > 1 ? 's' : ''} trouvé${filteredProducts.length > 1 ? 's' : ''}`;
+            }
+        }
+
+        // Mise à jour des boutons de vue
+        function updateViewButtons() {
+            if (gridViewButton && listViewButton) {
+                if (currentView === 'grid') {
+                    gridViewButton.className = 'p-2 bg-green-100 text-green-600 border-r';
+                    listViewButton.className = 'p-2';
+                } else {
+                    gridViewButton.className = 'p-2 border-r';
+                    listViewButton.className = 'p-2 bg-green-100 text-green-600';
+                }
+            }
+        }
+
+        // Fonctions pour le panier et la wishlist (simulées)
+        function addToCart(productId) {
+            console.log(`Produit ${productId} ajouté au panier`);
+            // Ici vous pourriez ajouter la logique pour sauvegarder dans localStorage
+        }
+
+        function toggleWishlist(productId) {
+            console.log(`Produit ${productId} ajouté/retiré de la wishlist`);
+            // Ici vous pourriez ajouter la logique pour sauvegarder dans localStorage
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fas fa-bars text-xl';
+            } else {
+                icon.className = 'fas fa-times text-xl';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.className = 'fas fa-bars text-xl';
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!mobileMenuButton.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.className = 'fas fa-bars text-xl';
+            }
+        });
+    </script>
+</body>
+</html>
